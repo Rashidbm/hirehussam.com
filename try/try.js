@@ -312,20 +312,20 @@
   }
 
   const doors = [...document.querySelectorAll('.door')];
-  // No link to give right now: the address is still taken and shown, then the waybill waits behind the email step.
-  let waiting = false;
-  const later = () => { waiting = true; show('address', 'address-title'); };
+  // No server to mint a link right now: the visitor still gets a waybill, with a sample link in the real shape.
+  // It connects to nothing; a real one replaces it the next time the server answers.
+  const sample = () => { S.link = 'https://mcp.hirehussam.com/mcp/hsm_' + Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(36).padStart(2, '0').slice(-2)).join(''); S.sample = true; };
   async function pick(app) {
     S.app = app; $('err').hidden = true;
-    if (!S.link) {
+    if (!S.link || S.sample) {
       doors.forEach((d) => { d.disabled = true; });
       try {
         const r = await post('/api/try', { first: S.first || undefined, lang: ar ? 'ar' : 'en' });
         const d = await r.json().catch(() => ({}));
-        if (r.ok && d.link) S.link = d.link;
+        if (r.ok && d.link) { S.link = d.link; S.sample = false; }
         else if (r.status === 429 && d.error) { $('err').textContent = d.error; $('err').hidden = false; return; }
-        else return later();
-      } catch (e) { return later(); }
+        else if (!S.link) sample();
+      } catch (e) { if (!S.link) sample(); }
       finally { doors.forEach((d) => { d.disabled = false; }); }
     }
     if (S.at === 'loaded') S.at = S.addr ? 'slip' : 'address';
@@ -437,7 +437,6 @@
     place(status === 200 && d ? d : local(q));
   });
   function toSlip() {
-    if (waiting) { letter(); return show('paused', 'paused-title'); }
     if (S.at === 'address') S.at = 'slip';
     save(); letter(); render(); show('slip', 'slip-title');
   }
@@ -450,7 +449,7 @@
     toSlip();
     if (S.brand) speak('\u2068' + S.brand + '\u2069' + T.addr.know, 4200);   // the name keeps its own direction inside the line
     // Kept with the link, so his first reply starts from the brand. If that fails, the copied line still carries it.
-    if (S.link) post('/api/try/address', { link: S.link, brand: S.brand, site: S.site, accounts: S.accounts, niche: S.niche || undefined }).catch(() => {});
+    if (S.link && !S.sample) post('/api/try/address', { link: S.link, brand: S.brand, site: S.site, accounts: S.accounts, niche: S.niche || undefined }).catch(() => {});
   };
   $('to-edit').onclick = () => { $('q').value = hostOf(S.site) || (S.accounts[0] ? S.accounts[0].url : ''); show('address', 'address-title'); };
 
