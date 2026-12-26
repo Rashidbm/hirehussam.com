@@ -312,6 +312,9 @@
   }
 
   const doors = [...document.querySelectorAll('.door')];
+  // No link to give right now: the address is still taken and shown, then the waybill waits behind the email step.
+  let waiting = false;
+  const later = () => { waiting = true; show('address', 'address-title'); };
   async function pick(app) {
     S.app = app; $('err').hidden = true;
     if (!S.link) {
@@ -321,8 +324,8 @@
         const d = await r.json().catch(() => ({}));
         if (r.ok && d.link) S.link = d.link;
         else if (r.status === 429 && d.error) { $('err').textContent = d.error; $('err').hidden = false; return; }
-        else return show('paused', 'paused-title');
-      } catch (e) { return show('paused', 'paused-title'); }
+        else return later();
+      } catch (e) { return later(); }
       finally { doors.forEach((d) => { d.disabled = false; }); }
     }
     if (S.at === 'loaded') S.at = S.addr ? 'slip' : 'address';
@@ -356,9 +359,10 @@
   function local(q) {
     const a = /\//.test(q) ? acctOf(q) : null;
     if (a) return { brand: a.handle, accounts: [a] };
-    if (!q.startsWith('@') && /^[^\s@]+\.[a-z\u0600-\u06ff]{2,}/i.test(q)) { const h = hostOf(/^https?:/i.test(q) ? q : 'https://' + q); return { brand: h.split('.')[0], site: 'https://' + h, accounts: [], read: false }; }
+    // Only an ending that sites really use makes it a site; "ray.opticssa" is an account typed without its @.
+    if (!q.startsWith('@') && /^[^\s@]+\.(com|sa|net|org|co|io|app|shop|store|me|ae|kw|qa|bh|om|eg|uk|us|ai|dev|info|biz|online|site|xyz|tv|fm|edu|gov)(\.[a-z]{2})?(\/|$)/i.test(q)) { const h = hostOf(/^https?:/i.test(q) ? q : 'https://' + q); return { brand: h.split('.')[0], site: 'https://' + h, accounts: [], read: false }; }
     const h = q.replace(/^@/, '');
-    return q.startsWith('@') && /^[\w.\-]{1,60}$/.test(h) ? { brand: h, handle: h } : { brand: q };
+    return (q.startsWith('@') || /\./.test(q)) && /^[\w.\-]{1,60}$/.test(h) ? { brand: h, handle: h } : { brand: q };
   }
 
   let found = { brand: '', site: '', accounts: [] };     // what the "this your place?" step is showing
@@ -425,6 +429,7 @@
     place(status === 200 && d ? d : local(q));
   });
   function toSlip() {
+    if (waiting) { letter(); return show('paused', 'paused-title'); }
     if (S.at === 'address') S.at = 'slip';
     save(); letter(); render(); show('slip', 'slip-title');
   }
@@ -437,7 +442,7 @@
     toSlip();
     if (S.brand) speak('\u2068' + S.brand + '\u2069' + T.addr.know, 4200);   // the name keeps its own direction inside the line
     // Kept with the link, so his first reply starts from the brand. If that fails, the copied line still carries it.
-    post('/api/try/address', { link: S.link, brand: S.brand, site: S.site, accounts: S.accounts, niche: S.niche || undefined }).catch(() => {});
+    if (S.link) post('/api/try/address', { link: S.link, brand: S.brand, site: S.site, accounts: S.accounts, niche: S.niche || undefined }).catch(() => {});
   };
   $('to-edit').onclick = () => { $('q').value = hostOf(S.site) || (S.accounts[0] ? S.accounts[0].url : ''); show('address', 'address-title'); };
 
