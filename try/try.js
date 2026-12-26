@@ -246,7 +246,20 @@
   const show = (name, focus) => {
     for (const s of steps) s.hidden = s.dataset.step !== name;
     if (focus) $(focus).focus({ preventScroll: true });
+    if (name !== 'where') settle();
   };
+  // On a phone the street stays at the top and the waybill sits under it. Each new step is brought up to meet the
+  // street, so the visitor never has to go looking for what just changed.
+  const billEl = document.querySelector('.bill'), stageEl = document.querySelector('.stage');
+  const narrow = matchMedia('(max-width:999px) and (min-height:560px)');
+  function settle() {
+    if (!narrow.matches || !billEl || !stageEl) return;
+    requestAnimationFrame(() => {
+      const top = Math.max(0, Math.round(billEl.getBoundingClientRect().top + scrollY - stageEl.offsetHeight - 14));
+      document.body.style.minHeight = top + innerHeight + 'px';
+      if (Math.abs(scrollY - top) > 4) scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+    });
+  }
   const hostOf = (site) => { try { return new URL(site).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
   // The first line to give him: where to start, and the brand as it was given (its site beside it when there is one).
   const sayText = () => {
