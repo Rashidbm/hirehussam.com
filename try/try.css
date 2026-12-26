@@ -136,6 +136,9 @@ html[dir=rtl] .accts li.card{padding:10px 12px 10px 8px}
 .accts .who b{font:700 18px/1.3 ThmanyahDisplay,serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .accts .who small{font-size:14.5px;line-height:1.45;color:var(--soft)}
 .accts .who small bdi{direction:ltr}
+.asked{font:700 22px/1.3 ThmanyahDisplay,serif;direction:ltr;text-align:start;unicode-bidi:plaintext}
+html[dir=rtl] .asked{text-align:right}
+.pair[hidden]{display:none}
 .more{display:block;margin-top:10px}
 .adder{margin-top:12px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}

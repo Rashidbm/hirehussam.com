@@ -385,8 +385,14 @@
       return li;
     }));
   }
+  const asked = el('p', 'asked'); $('chips').before(asked);
+  function asking(on, handle) {
+    document.querySelector('.pair').hidden = on; $('acct').hidden = on; document.querySelector('label[for=acct]').hidden = on;
+    asked.hidden = !on; asked.replaceChildren(...(on ? [el('bdi', '', '@' + handle)] : []));
+  }
   function addAcct(a) {
     if (!a) return false;
+    if (!asked.hidden) { asking(false); $('adder').hidden = true; $('more').hidden = false; }
     if (found.accounts.length < 8 && !found.accounts.some((b) => b.platform === a.platform && b.handle.toLowerCase() === a.handle.toLowerCase())) found.accounts.push(a);
     $('acct').value = ''; rows(); return true;
   }
@@ -399,8 +405,10 @@
     pick.value = list.some((n) => n.id === d.niche) ? d.niche : '';
     $('niche-field').hidden = !list.length;
     // The box for one more account stays folded away unless there is something to add.
-    const open = (!!d.handle && !found.accounts.length) || !found.accounts.length;
+    const open = !found.accounts.length;
     $('adder').hidden = !open; $('more').hidden = open;
+    // A handle nobody could place yet: it is shown once, with only the question of which app it is on.
+    asking(!!d.handle && !found.accounts.length, d.handle);
     const logo = $('logo');
     logo.hidden = true; logo.onload = () => { logo.hidden = false; }; logo.onerror = () => { logo.hidden = true; };
     if (typeof d.logo === 'string' && /^https:\/\//.test(d.logo)) logo.src = d.logo; else logo.removeAttribute('src');
