@@ -54,7 +54,7 @@
     copy: 'انسخ', copied: 'انتسخ', copyLine: 'انسخ الجملة',
     plate: 'بيتك',
     failed: 'ما قدرنا نجهّز البوليصة. جرّب بعد شوي.',
-    wait: { ok: 'تم. أول ما تتحرك الدينّا نكلّمك.', bad: 'البريد هذا ما يبدو صحيح.', fail: 'ما قدرنا نحفظه. راسلنا على ' },
+    wait: { ok: 'تم. أول ما تتحرك الدينّا نكلّمك.', bad: 'البريد هذا ما يبدو صحيح.', mail: 'فتحنا لك رسالة جاهزة. اضغط إرسال وأنت في الدور.', mailAgain: 'ما فتحت؟ اضغط هنا', mailSubject: 'احجز دوري عند حسام', mailEmail: 'بريدي:', mailBrand: 'علامتي:' },
   } : {
     hint: 'Tap a number to see what he’s bringing.',
     items: {
@@ -96,7 +96,7 @@
     copy: 'Copy', copied: 'Copied', copyLine: 'Copy the line',
     plate: 'Your place',
     failed: 'We couldn’t get the waybill ready. Try again in a moment.',
-    wait: { ok: 'Done. We’ll honk when he’s ready.', bad: 'That email address doesn’t look right.', fail: 'That didn’t save. Write to ' },
+    wait: { ok: 'Done. We’ll honk when he’s ready.', bad: 'That email address doesn’t look right.', mail: 'Your email is written and ready. Press send and you’re on the list.', mailAgain: 'Didn’t open? Tap here', mailSubject: 'Save my spot with Hussam', mailEmail: 'My email:', mailBrand: 'My brand:' },
   };
 
   // ---------- what the visitor has done so far (kept in this browser, so a return visit keeps its waybill) ----------
@@ -522,8 +522,12 @@
       if (r.status === 400 && d.error) { msg.textContent = d.error; return; }
       throw new Error('not saved');
     } catch (err) {
-      const a = el('a', '', MAIL); a.href = 'mailto:' + MAIL;
-      msg.replaceChildren(T.wait.fail, a, '.');
+      // No server to keep the list: the request goes as a ready-written email instead, one press to send.
+      const lines = [T.wait.mailEmail + ' ' + email, S.brand && T.wait.mailBrand + ' ' + S.brand, S.site, ...(S.accounts || []).map((x) => x.url)].filter(Boolean);
+      const href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent(T.wait.mailSubject) + '&body=' + encodeURIComponent(lines.join('\n'));
+      const a = el('a', '', T.wait.mailAgain); a.href = href;
+      msg.replaceChildren(T.wait.mail + ' ', a);
+      location.href = href;
     }
   });
 
