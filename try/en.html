@@ -1,0 +1,103 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hussam’s moving in</title>
+<link rel="icon" href="/assets/hussam-icon.png">
+<meta name="description" content="Hussam moves into your AI assistant, boxes and all. Take the waybill, add him, tell him your brand.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fcf5e1">
+<link rel="alternate" hreflang="ar" href="/try/">
+<link rel="preload" as="image" href="/assets/move/truck-820.webp" imagesrcset="/assets/move/truck-820.webp 820w, /assets/move/truck-1600.webp 1600w" imagesizes="(max-width:999px) 80vw, 560px">
+<link rel="stylesheet" href="/try/try.css">
+</head><body>
+<header class="top"><a class="brand" href="/en.html" aria-label="Hussam, home">Hussam</a><a class="lang" href="/try/" lang="ar">عربي</a></header>
+<main class="move" id="move" data-state="loaded">
+<div class="move-copy">
+  <p class="eyebrow">Moving day · Installation included</p>
+  <h1>He’s moving in.</h1>
+  <p class="sub">He packed light.</p>
+</div>
+
+<div class="scene">
+<div class="stage" id="stage"><div class="flip"><div class="world" id="world">
+  <div class="street" id="street"></div>
+  <div class="truck" id="truck">
+    <img class="body" src="/assets/move/truck-820.webp" srcset="/assets/move/truck-820.webp 820w, /assets/move/truck-1600.webp 1600w" sizes="(max-width:999px) 80vw, 560px" width="1600" height="1191" decoding="async" fetchpriority="high" alt="Hussam at the wheel of a small truck stacked with his whole office: a filing cabinet, a typewriter, a blackboard, a film camera, a gramophone and an armchair.">
+    <img class="rim" style="--x:19.234%;--y:79.302%" src="/assets/move/rim-0.webp" width="160" height="160" alt="">
+    <img class="rim" style="--x:67.702%;--y:79.302%" src="/assets/move/rim-1.webp" width="160" height="160" alt="">
+      <button class="tag" type="button" data-item="camera" style="--x:66.4%;--y:22.6%" aria-pressed="false" aria-label="What is the film camera?"><span>1</span></button>
+      <button class="tag" type="button" data-item="horn" style="--x:84.6%;--y:24.8%" aria-pressed="false" aria-label="What is the gramophone?"><span>2</span></button>
+      <button class="tag" type="button" data-item="typewriter" style="--x:67.2%;--y:49.6%" aria-pressed="false" aria-label="What is the typewriter?"><span>3</span></button>
+      <button class="tag" type="button" data-item="board" style="--x:45.2%;--y:45.2%" aria-pressed="false" aria-label="What is the blackboard?"><span>4</span></button>
+      <button class="tag" type="button" data-item="cabinet" style="--x:88.2%;--y:42.6%" aria-pressed="false" aria-label="What is the filing cabinet?"><span>5</span></button>
+      <button class="tag" type="button" data-item="chair" style="--x:42.4%;--y:12.6%" aria-pressed="false" aria-label="What is the armchair?"><span>6</span></button>
+    <div class="says" id="says" aria-hidden="true"><span></span></div>
+  </div>
+</div></div></div>
+<p class="inv" id="inv" aria-live="polite">Tap a number to see what he’s bringing.</p>
+</div>
+
+<section class="bill" aria-label="Hussam’s waybill">
+  <div class="bill-head"><span>Hussam &amp; Co. Movers</span><span>Waybill</span></div>
+  <p class="stamp" id="stamp" hidden>Delivered</p>
+  <ol class="stops" id="stops"><li class="done">Loaded</li><li>On the road</li><li>Moved in</li></ol>
+
+  <div class="step" data-step="where">
+    <h2 id="where-title" tabindex="-1">Where’s he moving in?</h2>
+    <div class="doors">
+      <button class="door" type="button" data-app="claude" lang="en">Claude</button>
+      <button class="door" type="button" data-app="chatgpt" lang="en">ChatGPT</button>
+      <button class="door" type="button" data-app="other">Another assistant</button>
+    </div>
+    <p class="err" id="err" role="alert" hidden></p>
+  </div>
+
+  <div class="step" data-step="address" hidden>
+    <h2 id="address-title" tabindex="-1">Where to?</h2>
+    <p class="note">Your brand’s site or handle. He’ll take it from there.</p>
+    <form class="wait" id="find" novalidate><input id="q" type="text" inputmode="url" autocomplete="url" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200" placeholder="yourbrand.com or @you" aria-label="Your brand’s site or handle"><button class="go" type="submit" id="find-go">Look it up</button></form>
+    <p class="err" id="find-err" role="alert" hidden></p>
+    <div class="foot"><button class="text" type="button" id="skip">I’ll tell him later</button></div>
+  </div>
+
+  <div class="step" data-step="place" hidden>
+    <h2 id="place-title" tabindex="-1">This your place?</h2>
+    <p class="note" id="place-note"></p>
+    <div class="pair">
+      <label class="field"><span>Name on the gate</span><span class="named"><img id="logo" alt="" hidden referrerpolicy="no-referrer"><input id="name" type="text" maxlength="60" autocomplete="organization" spellcheck="false"></span></label>
+      <label class="field" id="niche-field" hidden><span>Its line of work</span><select id="niche"><option value="">Not sure</option></select></label>
+    </div>
+    <ul class="accts" id="accts" aria-label="Your brand’s accounts"></ul>
+    <button class="text more" type="button" id="more">+ Add an account</button>
+    <div class="field adder" id="adder" hidden><label for="acct">Add an account</label><input id="acct" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200" placeholder="@handle or its link" dir="ltr">
+      <div class="chips" id="chips" role="group" aria-label="On which app?"></div></div>
+    <div class="acts"><button class="go" type="button" id="place-ok">That’s the one</button><button class="text" type="button" id="place-no">No, different address</button></div>
+  </div>
+
+  <div class="step" data-step="slip" hidden>
+    <h2 id="slip-title" tabindex="-1" aria-live="polite"></h2>
+    <p class="note" id="slip-note"></p>
+    <p class="to" id="to"><span id="to-text"></span> <button class="text" type="button" id="to-edit"></button></p>
+    <div class="slip" id="slip" draggable="true"><code id="link"></code><button class="ghost" type="button" id="copy-link">Copy</button></div>
+    <div class="acts"><a class="go" id="add" target="_blank" rel="noopener"></a></div>
+    <ol class="how" id="how"></ol>
+    <p class="fine" id="fine" hidden></p>
+    <div class="say" id="say" hidden>
+      <label for="brand" id="say-label"></label>
+      <p class="line"><span id="say-pre"></span><input id="brand" type="text" inputmode="text" autocomplete="organization" autocapitalize="off" spellcheck="false" maxlength="80" placeholder="its name or website"></p>
+      <div class="acts"><button class="ghost" type="button" id="copy-say">Copy the line</button><a class="text" id="open-say" target="_blank" rel="noopener" hidden>Open Claude with it typed ↗</a></div>
+    </div>
+    <div class="foot"><button class="text" type="button" id="arrived">He’s in already? Tap here</button><button class="text" type="button" id="change">Pick another assistant</button></div>
+  </div>
+
+  <div class="step" data-step="paused" hidden>
+    <h2 id="paused-title" tabindex="-1">Still loading up.</h2>
+    <p class="note">Trials aren’t open to everyone yet. Leave your email and we’ll call when the truck rolls.</p>
+    <form class="wait" id="wait" novalidate><input id="email" type="email" inputmode="email" autocomplete="email" required placeholder="name@brand.com" aria-label="Your email"><button class="go" type="submit">Save my spot</button></form>
+    <p class="note" id="wait-msg" role="status" hidden></p>
+  </div>
+</section>
+<p class="promise">Hussam never posts for you and never asks for passwords. <a href="/en.html">What does Hussam do?</a></p>
+</main>
+<noscript><p class="promise">This page needs JavaScript to prepare your link.</p></noscript>
+<script src="/try/config.js"></script>
+<script src="/try/try.js"></script>
+</body></html>

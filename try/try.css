@@ -1,0 +1,186 @@
+/* The try page: Hussam's moving day. A street scene (generated art in layers) over a waybill panel. */
+@font-face{font-family:ThmanyahDisplay;src:url('/assets/fonts/ThmanyahSerifDisplay_Bold-s.p.1zmaqi-axje4b.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:ThmanyahDisplay;src:url('/assets/fonts/ThmanyahSerifDisplay_Black-s.p.22zmujshwwe2i.ttf') format('truetype');font-weight:900;font-display:swap}
+@font-face{font-family:ThmanyahText;src:url('/assets/fonts/ThmanyahSerifText_Regular-s.p.2n6_s6dt_a8ld.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:ThmanyahText;src:url('/assets/fonts/ThmanyahSerifText_Bold-s.p.2sik-b6u0jr2y.ttf') format('truetype');font-weight:700;font-display:swap}
+:root{--tag:34;--says:190;--says-size:16.5;--ink:#111;--soft:#5f584c;--page:#fcf5e1;--card:#fffdf5;--well:#fff9eb;--red:#d93928;--rule:#b9ad97;--yellow:#f2ca59;--sky:#c0e0db;--brass:#dcab4a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--page)}
+body{font:400 17px/1.65 ThmanyahText,"IBM Plex Sans Arabic",system-ui,serif;color:var(--ink);background:var(--page);min-height:100svh;overflow-x:hidden}
+[hidden]{display:none!important}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(1120px,100% - 32px);margin:16px auto 0;padding:6px 16px;border:2px solid var(--ink);border-radius:9px;background:#fff;box-shadow:4px 4px 0 #000}
+.brand{font:700 31px/1.3 ThmanyahDisplay,serif;color:var(--red);text-decoration:none}
+html[lang=ar] .brand{font-size:34px}
+.lang{font-size:14px;text-decoration:none;border-inline-start:1px solid #ddd;padding-inline-start:16px}
+
+.move-copy{width:min(1120px,100% - 32px);margin:22px auto 16px}
+.eyebrow{display:inline-block;padding:3px 11px 4px;border:2px solid var(--ink);border-radius:6px;background:var(--yellow);box-shadow:2px 2px 0 var(--ink);font:700 14px/1.4 ThmanyahText,serif;transform:rotate(-1.2deg)}
+html[lang=ar] .eyebrow{transform:rotate(1.2deg)}
+h1{font:900 clamp(42px,7.4vw,76px)/1.08 ThmanyahDisplay,serif;margin-top:12px}
+.sub{font:700 clamp(21px,3vw,30px)/1.3 ThmanyahDisplay,serif;color:var(--red);margin-top:4px}
+
+/* The street. Everything inside .world is laid out in the backdrop's own pixels and scaled as one. */
+.stage{position:relative;height:clamp(250px,42svh,520px);overflow:hidden;background:var(--sky);border-block:2px solid var(--ink);-webkit-user-select:none;user-select:none}
+.flip{position:absolute;inset:0}
+html[lang=en] .flip{transform:scaleX(-1)}
+.world{position:absolute;left:0;bottom:0;height:1234px;transform-origin:0 100%}
+.street{position:absolute;left:0;top:0;height:1234px;will-change:transform}
+.street img{position:absolute;top:0;width:3168px;height:1234px;max-width:none;pointer-events:none}
+.street img.m{transform:scaleX(-1)}
+.plate{position:absolute;top:590px;width:340px;height:90px;margin-left:-170px;display:grid;place-items:center;padding:0 12px;border:5px solid var(--ink);border-radius:9px 9px 3px 3px;background:var(--brass);box-shadow:0 7px 0 #0002;overflow:hidden;text-align:center}
+.plate span{display:inline-block;font:700 46px/1.15 ThmanyahDisplay,serif;color:var(--ink);overflow-wrap:anywhere}
+.sign{position:absolute;top:437px;width:520px;height:116px;margin-left:-260px;display:grid;place-items:center;text-align:center;white-space:nowrap}
+.sign span{display:block}
+.sign b{display:block;font:900 58px/1.1 ThmanyahDisplay,serif;color:#b23a2c}
+.sign small{display:block;margin-top:2px;font:700 19px/1.2 ThmanyahText,serif;letter-spacing:.2em;color:#3d3a34}
+html[lang=en] .plate span,html[lang=en] .sign span{transform:scaleX(-1)}
+.bump{position:absolute;top:1158px;width:150px;height:15px;margin-left:-75px;border:4px solid var(--ink);border-bottom:0;border-radius:75px 75px 0 0/15px 15px 0 0;background:repeating-linear-gradient(90deg,var(--yellow) 0 19px,#2a2622 19px 38px)}
+.truck{position:absolute;bottom:38px;width:752px;height:560px;transform-origin:50% 100%;will-change:transform}
+.truck::before{content:"";position:absolute;left:5%;right:2%;bottom:8px;height:26px;border-radius:50%;background:#0000002e}
+.truck .body{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rim{position:absolute;left:var(--x);top:var(--y);width:9.2766%;height:12.4643%;pointer-events:none;will-change:transform}
+.world{--px:calc(1px/var(--k,1))}
+.tag{position:absolute;left:var(--x);top:var(--y);width:calc(var(--tag)*var(--px));height:calc(var(--tag)*var(--px));margin:calc(var(--tag)*var(--px)/-2) 0 0 calc(var(--tag)*var(--px)/-2);display:grid;place-items:center;border:calc(2*var(--px)) solid var(--ink);border-radius:50%;background:var(--card);color:var(--red);box-shadow:calc(2*var(--px)) calc(2*var(--px)) 0 var(--ink);font:900 calc(var(--tag)*var(--px)*.56)/1 ThmanyahDisplay,serif;cursor:pointer;opacity:var(--tags,1);-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s}
+.tag:disabled{pointer-events:none}
+.tag::after{content:"";position:absolute;inset:calc(-9*var(--px));border-radius:50%}
+.tag span{display:block}
+html[lang=en] .tag span{transform:scaleX(-1)}
+.tag:hover{background:var(--yellow);color:var(--ink)}
+.tag[aria-pressed=true]{background:var(--red);color:#fff}
+.tag:focus-visible{outline:calc(3*var(--px)) solid var(--red);outline-offset:calc(3*var(--px))}
+/* What Hussam says from the cab when he sets off and when he pulls up. */
+.says{position:absolute;left:1%;bottom:68.5%;max-width:calc(var(--says)*var(--px));padding:calc(7*var(--px)) calc(12*var(--px)) calc(8*var(--px));border:calc(2*var(--px)) solid var(--ink);border-radius:calc(12*var(--px));background:#fff;box-shadow:calc(3*var(--px)) calc(3*var(--px)) 0 var(--ink);font:700 calc(var(--says-size)*var(--px))/1.35 ThmanyahText,serif;color:var(--ink);opacity:0;transform:translateY(calc(8*var(--px))) scale(.92);transform-origin:30% 100%;transition:opacity .2s ease-out,transform .2s ease-out;pointer-events:none}
+.says.on{opacity:1;transform:none}
+.says::after{content:"";position:absolute;left:30%;top:100%;width:calc(13*var(--px));height:calc(13*var(--px));margin-top:calc(-7.5*var(--px));background:#fff;border:solid var(--ink);border-width:0 calc(2*var(--px)) calc(2*var(--px)) 0;transform:rotate(45deg)}
+.says span{display:block}
+html[lang=en] .says span{transform:scaleX(-1)}
+
+/* The inventory line under the street: what the tapped item is. */
+.inv{width:min(720px,100% - 32px);margin:12px auto 0;min-height:3.3em;font-size:16px;line-height:1.5;color:var(--soft);text-align:center}
+.inv b{color:var(--ink);font-family:ThmanyahDisplay,serif;font-size:18px}
+.inv .n{display:inline-grid;place-items:center;width:1.55em;height:1.55em;margin-inline-end:6px;border-radius:50%;background:var(--red);color:#fff;font:700 15px/1 ThmanyahText,serif;vertical-align:.08em}
+
+/* The waybill. It is stamped when he has moved in. */
+.stamp{position:absolute;top:-25px;inset-inline-end:14px;padding:3px 13px 5px;border:3px double var(--red);border-radius:7px;background:var(--card);color:var(--red);font:900 21px/1.25 ThmanyahDisplay,serif;transform:rotate(-7deg);animation:stamp .34s cubic-bezier(.2,1.5,.4,1) both}
+html[lang=en] .stamp{transform:rotate(7deg);letter-spacing:.04em}
+@keyframes stamp{from{opacity:0;scale:2.1}}
+.move[data-state=home] .bill-head span:last-child{visibility:hidden}
+.bill{position:relative;width:min(720px,100% - 32px);margin:8px auto 28px;background:var(--card);border:2px solid var(--ink);border-radius:12px;box-shadow:5px 5px 0 var(--ink)}
+.bill-head{display:flex;justify-content:space-between;gap:12px;padding:9px 18px;border-bottom:2px dashed var(--rule);font:700 13.5px/1.5 ThmanyahText,serif;color:var(--soft)}
+.stops{display:flex;gap:8px;list-style:none;padding:16px 18px 0}
+.stops li{flex:1;padding-top:8px;border-top:4px solid var(--rule);font-size:14.5px;line-height:1.3;color:var(--soft);transition:border-color .25s,color .25s}
+.stops li.done{border-color:var(--ink);color:var(--ink)}
+.stops li.now{border-color:var(--red);color:var(--ink);font-weight:700}
+.step{padding:16px 18px 20px;animation:step .22s ease-out}
+@keyframes step{from{opacity:0;transform:translateY(8px)}}
+h2{font:700 27px/1.25 ThmanyahDisplay,serif;margin-bottom:4px}
+.note{color:var(--soft);font-size:16px}
+.doors{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+button,.go{font:700 17px/1.3 ThmanyahText,serif;cursor:pointer;color:var(--ink)}
+.door{flex:1 1 150px;min-height:54px;padding:10px 16px;border:2px solid var(--ink);border-radius:9px;background:#fff;box-shadow:3px 3px 0 var(--ink);font-size:18px;transition:background .15s}
+.door:hover{background:var(--yellow)}
+.door:active,.go:active,.ghost:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.door:disabled{opacity:.55;cursor:progress}
+.go{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:10px 20px;border:2px solid #000;border-radius:8px;background:#000;color:#fff;text-decoration:none;box-shadow:3px 3px 0 var(--rule);transition:background .15s,color .15s}
+.go:hover{background:var(--yellow);color:#000}
+.ghost{padding:7px 14px;border:2px solid var(--ink);border-radius:8px;background:var(--card);box-shadow:2px 2px 0 var(--ink);font-size:15px;white-space:nowrap}
+.ghost:hover{background:var(--yellow)}
+.text{border:0;background:none;color:var(--soft);font-weight:400;font-size:15px;text-decoration:underline;text-underline-offset:4px;padding:6px 2px}
+.slip{display:flex;align-items:center;gap:10px;margin:14px 0;padding:9px 12px;border:1.5px dashed var(--rule);border-radius:9px;background:var(--well);cursor:grab}
+.slip code{flex:1;min-width:0;direction:ltr;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:13px/1.6 ui-monospace,Menlo,monospace;-webkit-user-select:all;user-select:all}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.how{margin:14px 0 0;padding-inline-start:24px;color:var(--soft);font-size:16px}
+html[lang=ar] .how{list-style-type:arabic-indic}
+.how li{margin:3px 0;padding-inline-start:2px}
+.how b{color:var(--ink)}
+.how .ui{direction:ltr;unicode-bidi:isolate;font-weight:700;color:var(--ink)}
+.fine{margin-top:8px;font-size:14.5px;color:var(--soft)}
+.say{margin-top:18px;padding-top:16px;border-top:2px dashed var(--rule);animation:step .22s ease-out}
+.say label{display:block;font:700 19px/1.3 ThmanyahDisplay,serif;margin-bottom:8px}
+.line{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;padding:10px 12px;border:1.5px dashed var(--rule);border-radius:9px;background:var(--well);font-size:17px}
+.line input{flex:1 1 11ch;min-width:9ch;padding:0 2px 1px;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);font:inherit;font-weight:700}
+.line input::placeholder{color:#9a917f;font-weight:400}
+.line input:focus{outline:none;border-bottom-color:var(--red)}
+.say .acts{margin-top:12px}
+/* The address on the waybill: the brand's site or account, and what was found for it. */
+.field{display:block;margin-top:14px}
+.field>span,.field>label{display:block;margin-bottom:5px;font:700 14px/1.4 ThmanyahText,serif;color:var(--soft)}
+.field input{width:100%;min-height:48px;padding:8px 12px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);font:inherit}
+.field select{width:100%;min-height:48px;padding:8px 12px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);font:inherit}
+.field input#name{font:700 21px/1.3 ThmanyahDisplay,serif}
+.field input[dir=ltr]{text-align:left}
+#find{flex-wrap:nowrap}
+#find input{flex:1 1 0;min-width:0}
+#find .go{flex:none;min-width:5.6em}
+.pair{display:grid;gap:0 14px}
+@media (min-width:600px){.pair{grid-template-columns:1fr 1fr}}
+.named{display:flex;align-items:center;gap:10px}
+.named img{flex:none;width:48px;height:48px;border:2px solid var(--ink);border-radius:10px;background:#fff;object-fit:cover}
+.named input{min-width:0}
+.accts{list-style:none;margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.accts:empty{display:none}
+.accts li{display:inline-flex;align-items:center;gap:7px;max-width:100%;padding:3px 4px 3px 13px;border:1.5px solid var(--ink);border-radius:999px;background:var(--well);font-size:15.5px}
+html[dir=rtl] .accts li{padding:3px 13px 3px 4px}
+.accts .pf{font-weight:700;white-space:nowrap}
+.accts .h{min-width:0;direction:ltr;unicode-bidi:isolate;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--soft)}
+.accts .x{flex:none;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--ink);font:700 19px/1 ThmanyahText,serif;display:grid;place-items:center}
+.accts .x:hover{background:var(--yellow)}
+/* An account whose profile was read: its own picture, name and following, like a card in his file. */
+.accts li.card,html[dir=rtl] .accts li.card{flex:1 1 100%;gap:12px;padding:10px 8px 10px 12px;border:2px solid var(--ink);border-radius:12px;background:#fff;box-shadow:3px 3px 0 var(--ink)}
+html[dir=rtl] .accts li.card{padding:10px 12px 10px 8px}
+.accts .pic{flex:none;width:52px;height:52px;border:2px solid var(--ink);border-radius:50%;object-fit:cover;background:var(--yellow);display:grid;place-items:center;font:700 22px/1 ThmanyahDisplay,serif}
+.accts .who{flex:1;min-width:0;display:grid;gap:1px}
+.accts .who b{font:700 18px/1.3 ThmanyahDisplay,serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.accts .who small{font-size:14.5px;line-height:1.45;color:var(--soft)}
+.accts .who small bdi{direction:ltr}
+.more{display:block;margin-top:10px}
+.adder{margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.chips button{padding:6px 13px;border:2px solid var(--ink);border-radius:999px;background:var(--card);font-size:15px;box-shadow:2px 2px 0 var(--ink)}
+.chips button:hover{background:var(--yellow)}
+.chips button:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
+.place-acts,.step[data-step=place] .acts{margin-top:18px}
+.to{margin-top:10px;font-size:16px}
+.to b{font-family:ThmanyahDisplay,serif;font-size:19px}
+.go:disabled{opacity:.6;cursor:progress}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin-top:14px}
+.err{margin-top:12px;color:var(--red)}
+.wait{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.wait input{flex:1 1 220px;min-height:50px;padding:8px 12px;border:2px solid var(--ink);border-radius:8px;background:#fff;font:inherit;direction:ltr;text-align:left}
+.promise{width:min(720px,100% - 32px);margin:0 auto 44px;text-align:center;font-size:14.5px;color:var(--soft)}
+.promise a{white-space:nowrap}
+
+@media (max-width:699px){
+  :root{--tag:28;--says:150;--says-size:14.5}
+  body{font-size:16px}
+  .top{margin-top:max(12px,env(safe-area-inset-top))}
+  .move-copy{margin:16px auto 12px}
+  .stage{height:clamp(220px,33svh,300px)}
+  .inv{font-size:15px;min-height:4.6em}
+  h2{font-size:24px}
+  .bill-head{font-size:12.5px;padding:8px 14px}
+  .stops{padding:14px 14px 0}.step{padding:14px 14px 18px}
+}
+@media (prefers-reduced-motion:reduce){.step,.say,.stamp{animation:none}.says{transition:none}}
+
+/* Layout: one column on a phone (words, street, waybill), the street staying in view at the top while the waybill
+   scrolls under it; on a wide screen the street stands beside them. */
+@media (max-width:999px) and (min-height:560px){
+  .scene{display:contents}
+  .stage{position:sticky;top:0;z-index:3}
+}
+.move-copy{grid-area:copy}.scene{grid-area:scene;min-width:0}.bill{grid-area:bill}.promise{grid-area:promise}
+@media (min-width:1000px){
+  .move{display:grid;grid-template-columns:minmax(380px,470px) minmax(0,1fr);grid-template-areas:"copy scene" "bill scene" "promise scene" ". scene";column-gap:40px;align-items:start;width:min(1240px,100% - 48px);margin:26px auto 0}
+  .move-copy,.bill,.promise{width:auto;margin-inline:0}
+  .move-copy{margin-block:6px 18px}
+  h1{font-size:clamp(44px,4.5vw,60px)}
+  .scene{position:sticky;top:20px}
+  .stage{height:min(640px,calc(100svh - 190px));min-height:420px;border:2px solid var(--ink);border-radius:14px;box-shadow:5px 5px 0 var(--ink)}
+  .inv{width:auto;margin-top:16px;min-height:1.6em}
+  .bill{margin-block:0 22px}
+  .promise{text-align:start;margin-bottom:40px}
+}

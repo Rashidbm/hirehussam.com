@@ -1,80 +1,103 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>جرّب حسام</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>حسام ناقل عندك</title>
 <link rel="icon" href="/assets/hussam-icon.png">
-<meta name="description" content="جرّب حسام على علامتك: يبحث في اللي ينجح في مجالك ويبني لك الطريق كامل.">
+<meta name="description" content="حسام ينقل لمساعدك الذكي بعفشه كله. خذ البوليصة، أضفه، وقل له اسم علامتك.">
 <meta name="robots" content="noindex">
-<style>
-@font-face{font-family:HDisplay;src:url('/assets/fonts/ThmanyahSerifDisplay_Bold-s.p.1zmaqi-axje4b.ttf') format('truetype');font-weight:700;font-display:swap}
-@font-face{font-family:HDisplay;src:url('/assets/fonts/ThmanyahSerifDisplay_Black-s.p.22zmujshwwe2i.ttf') format('truetype');font-weight:900;font-display:swap}
-@font-face{font-family:HText;src:url('/assets/fonts/ThmanyahSerifText_Regular-s.p.2n6_s6dt_a8ld.ttf') format('truetype');font-weight:400;font-display:swap}
-@font-face{font-family:HText;src:url('/assets/fonts/ThmanyahSerifText_Bold-s.p.2sik-b6u0jr2y.ttf') format('truetype');font-weight:700;font-display:swap}
-:root{--ink:#111;--soft:#6b6457;--page:#fcf5e1;--card:#fffdf5;--well:#fff9eb;--red:#d93928;--rule:#b9ad97}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:HText,"IBM Plex Sans Arabic",system-ui,serif;background:var(--page);color:var(--ink);line-height:1.75;padding:28px 16px 72px}
-main{max-width:600px;margin:0 auto}
-.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:36px}
-.brand{font-family:HDisplay,serif;font-weight:700;font-size:34px;color:var(--red);line-height:1.2}
-.tag{font-size:14px;color:var(--soft);border:1.5px solid var(--ink);border-radius:9px;padding:2px 10px;background:var(--card)}
-h1{font-family:HDisplay,serif;font-weight:900;font-size:44px;line-height:1.2;margin-bottom:12px}
-.lead{color:var(--soft);font-size:18px;margin-bottom:32px}
-.card{background:var(--card);border:2px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--ink);padding:22px 22px 24px;margin-bottom:20px}
-h2{font-family:HDisplay,serif;font-weight:700;font-size:23px;display:flex;align-items:center;gap:12px;margin-bottom:10px;line-height:1.3}
-.n{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;align-items:center;justify-content:center;font-family:HText,serif;font-weight:700;font-size:17px;flex:none}
-p,li{font-size:16.5px;color:var(--soft)}
-li b,p b{color:var(--ink)}
-ol{padding-inline-start:22px}
-li{margin:4px 0}
-button{font-family:HText,serif;font-weight:700;font-size:17px;border:2px solid var(--ink);border-radius:9px;padding:10px 22px;cursor:pointer;background:var(--red);color:#fff;box-shadow:3px 3px 0 var(--ink)}
-button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-button:disabled{opacity:.6}
-button.ghost{background:var(--card);color:var(--ink);font-size:14.5px;padding:6px 14px;box-shadow:2px 2px 0 var(--ink)}
-.box{direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--well);border:1.5px dashed var(--rule);border-radius:9px;padding:12px;word-break:break-all;margin:12px 0;color:var(--ink)}
-.say{background:var(--well);border:1.5px dashed var(--rule);border-radius:9px;padding:12px 14px;margin:12px 0 10px;color:var(--ink);font-size:16px}
-.say[dir=ltr]{text-align:left;font-family:HText,Georgia,serif}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
-.err{color:var(--red);margin-top:10px}
-.muted{font-size:14.5px;color:var(--soft);margin-top:18px}
-[hidden]{display:none}
-@media (max-width:480px){h1{font-size:36px}.brand{font-size:30px}}
-</style></head><body><main>
-<div class="top"><a class="brand" href="/" style="text-decoration:none">حسام</a><span class="tag">نسخة تجريبية</span></div>
-<h1>جرّب حسام على علامتك</h1>
-<p class="lead">حسام يقرأ علامتك، يبحث في اللي ينجح في مجالك بالأرقام، ويبني لك الطريق كامل: وش تنشر، مين ينشر عنك، وين يروح الرابط ووش تصلح فيه، وكيف تحسب المبيعات. ويسوي لك أول القطع جاهزة. يشتغل داخل Claude حقك.</p>
-
-<div class="card">
-<h2><span class="n">١</span>خذ رابطك</h2>
-<p>رابط خاص فيك. لا تشاركه مع أحد.</p>
-<div id="get" style="margin-top:14px"><button id="btn">أعطني رابطي</button><p class="err" id="err" hidden></p></div>
-<div id="got" hidden><div class="box" id="link"></div><div class="row"><button class="ghost" data-copy="link">انسخ الرابط</button><span id="copied" class="muted" hidden style="margin:0">انتسخ</span></div></div>
+<meta name="theme-color" content="#fcf5e1">
+<link rel="alternate" hreflang="en" href="/try/en.html">
+<link rel="preload" as="image" href="/assets/move/truck-820.webp" imagesrcset="/assets/move/truck-820.webp 820w, /assets/move/truck-1600.webp 1600w" imagesizes="(max-width:999px) 80vw, 560px">
+<link rel="stylesheet" href="/try/try.css">
+</head><body>
+<header class="top"><a class="brand" href="/" aria-label="حسام، الرئيسية">حُسام</a><a class="lang" href="/try/en.html" lang="en">English</a></header>
+<main class="move" id="move" data-state="loaded">
+<div class="move-copy">
+  <p class="eyebrow">نقل عفش · مع الفك والتركيب</p>
+  <h1>حسام ناقل عندك.</h1>
+  <p class="sub">وما جاب إلا الضروري.</p>
 </div>
 
-<div class="card">
-<h2><span class="n">٢</span>أضفه في Claude</h2>
-<ol>
-<li>افتح Claude، ثم <b>Settings</b> ← <b>Connectors</b>.</li>
-<li>اضغط <b>Add custom connector</b>، سمّه <b>Hussam</b>، والصق الرابط، ثم <b>Add</b>.</li>
-<li>افتح محادثة جديدة وتأكد إن Hussam مفعّل فيها.</li>
-</ol>
+<div class="scene">
+<div class="stage" id="stage"><div class="flip"><div class="world" id="world">
+  <div class="street" id="street"></div>
+  <div class="truck" id="truck">
+    <img class="body" src="/assets/move/truck-820.webp" srcset="/assets/move/truck-820.webp 820w, /assets/move/truck-1600.webp 1600w" sizes="(max-width:999px) 80vw, 560px" width="1600" height="1191" decoding="async" fetchpriority="high" alt="حسام يسوق دينّا محمّلة بمكتبه كله: دولاب ملفات، آلة كاتبة، سبورة، كاميرا، قراموفون وكنبة.">
+    <img class="rim" style="--x:19.234%;--y:79.302%" src="/assets/move/rim-0.webp" width="160" height="160" alt="">
+    <img class="rim" style="--x:67.702%;--y:79.302%" src="/assets/move/rim-1.webp" width="160" height="160" alt="">
+      <button class="tag" type="button" data-item="camera" style="--x:66.4%;--y:22.6%" aria-pressed="false" aria-label="وش هذا: الكاميرا"><span>١</span></button>
+      <button class="tag" type="button" data-item="horn" style="--x:84.6%;--y:24.8%" aria-pressed="false" aria-label="وش هذا: القراموفون"><span>٢</span></button>
+      <button class="tag" type="button" data-item="typewriter" style="--x:67.2%;--y:49.6%" aria-pressed="false" aria-label="وش هذا: الآلة الكاتبة"><span>٣</span></button>
+      <button class="tag" type="button" data-item="board" style="--x:45.2%;--y:45.2%" aria-pressed="false" aria-label="وش هذا: السبورة"><span>٤</span></button>
+      <button class="tag" type="button" data-item="cabinet" style="--x:88.2%;--y:42.6%" aria-pressed="false" aria-label="وش هذا: دولاب الملفات"><span>٥</span></button>
+      <button class="tag" type="button" data-item="chair" style="--x:42.4%;--y:12.6%" aria-pressed="false" aria-label="وش هذا: الكنبة"><span>٦</span></button>
+    <div class="says" id="says" aria-hidden="true"><span></span></div>
+  </div>
+</div></div></div>
+<p class="inv" id="inv" aria-live="polite">اضغط الأرقام وشوف وش جايب معه.</p>
 </div>
 
-<div class="card">
-<h2><span class="n">٣</span>قل له علامتك بس</h2>
-<p>حسام يعرف وش يسوي: يبني لك الطريق كامل ويسوي أول القطع. ما تحتاج تشرح له.</p>
-<div class="say" id="ar">علامتي [رابط الموقع]، وحسابنا [رابط تيك توك أو إنستقرام].</div>
-<div class="row"><button class="ghost" data-copy="ar">انسخ بالعربي</button></div>
-<div class="say" id="en" dir="ltr">My brand is [website]. Our account is [TikTok or Instagram link].</div>
-<div class="row"><button class="ghost" data-copy="en">Copy in English</button></div>
-<p class="muted">أول جواب خلال دقائق، والبحث الكامل يكمّل وهو شغّال. حسام ما ينشر شي ولا يطلب كلمات مرور.</p>
-</div>
+<section class="bill" aria-label="بوليصة حسام">
+  <div class="bill-head"><span>مؤسسة حسام لنقل العفش</span><span>بوليصة شحن</span></div>
+  <p class="stamp" id="stamp" hidden>تم التسليم</p>
+  <ol class="stops" id="stops"><li class="done">حمّلنا</li><li>في الطريق</li><li>وصل</li></ol>
+
+  <div class="step" data-step="where">
+    <h2 id="where-title" tabindex="-1">وين ينزّل عفشه؟</h2>
+    <div class="doors">
+      <button class="door" type="button" data-app="claude" lang="en">Claude</button>
+      <button class="door" type="button" data-app="chatgpt" lang="en">ChatGPT</button>
+      <button class="door" type="button" data-app="other">مساعد ثاني</button>
+    </div>
+    <p class="err" id="err" role="alert" hidden></p>
+  </div>
+
+  <div class="step" data-step="address" hidden>
+    <h2 id="address-title" tabindex="-1">على وين؟</h2>
+    <p class="note">موقع علامتك أو حسابها. والباقي عليه.</p>
+    <form class="wait" id="find" novalidate><input id="q" type="text" inputmode="url" autocomplete="url" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200" placeholder="brand.com / @brand" aria-label="موقع علامتك أو حسابها"><button class="go" type="submit" id="find-go">دلّه</button></form>
+    <p class="err" id="find-err" role="alert" hidden></p>
+    <div class="foot"><button class="text" type="button" id="skip">بعدين أقوله</button></div>
+  </div>
+
+  <div class="step" data-step="place" hidden>
+    <h2 id="place-title" tabindex="-1">هذا بيتك؟</h2>
+    <p class="note" id="place-note"></p>
+    <div class="pair">
+      <label class="field"><span>الاسم على الباب</span><span class="named"><img id="logo" alt="" hidden referrerpolicy="no-referrer"><input id="name" type="text" maxlength="60" autocomplete="organization" spellcheck="false"></span></label>
+      <label class="field" id="niche-field" hidden><span>مجالها</span><select id="niche"><option value="">ما أدري</option></select></label>
+    </div>
+    <ul class="accts" id="accts" aria-label="حسابات علامتك"></ul>
+    <button class="text more" type="button" id="more">＋ حساب ثاني</button>
+    <div class="field adder" id="adder" hidden><label for="acct">أضف حساب</label><input id="acct" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200" placeholder="@اسم الحساب أو رابطه" dir="ltr">
+      <div class="chips" id="chips" role="group" aria-label="على أي تطبيق؟"></div></div>
+    <div class="acts"><button class="go" type="button" id="place-ok">إيه، هذا هو</button><button class="text" type="button" id="place-no">لا، عنوان ثاني</button></div>
+  </div>
+
+  <div class="step" data-step="slip" hidden>
+    <h2 id="slip-title" tabindex="-1" aria-live="polite"></h2>
+    <p class="note" id="slip-note"></p>
+    <p class="to" id="to"><span id="to-text"></span> <button class="text" type="button" id="to-edit"></button></p>
+    <div class="slip" id="slip" draggable="true"><code id="link"></code><button class="ghost" type="button" id="copy-link">انسخ</button></div>
+    <div class="acts"><a class="go" id="add" target="_blank" rel="noopener"></a></div>
+    <ol class="how" id="how"></ol>
+    <p class="fine" id="fine" hidden></p>
+    <div class="say" id="say" hidden>
+      <label for="brand" id="say-label"></label>
+      <p class="line"><span id="say-pre"></span><input id="brand" type="text" inputmode="text" autocomplete="organization" autocapitalize="off" spellcheck="false" maxlength="80" placeholder="اسمها أو موقعها"></p>
+      <div class="acts"><button class="ghost" type="button" id="copy-say">انسخ الجملة</button><a class="text" id="open-say" target="_blank" rel="noopener" hidden>افتح Claude والجملة مكتوبة ↗</a></div>
+    </div>
+    <div class="foot"><button class="text" type="button" id="arrived">وصل عندك؟ اضغط هنا</button><button class="text" type="button" id="change">غيّر المساعد</button></div>
+  </div>
+
+  <div class="step" data-step="paused" hidden>
+    <h2 id="paused-title" tabindex="-1">لسّا يحمّل.</h2>
+    <p class="note">التجربة ما فتحت للكل للحين. اترك بريدك ونكلّمك أول ما تتحرك الدينّا.</p>
+    <form class="wait" id="wait" novalidate><input id="email" type="email" inputmode="email" autocomplete="email" required placeholder="name@brand.com" aria-label="بريدك"><button class="go" type="submit">احجز دوري</button></form>
+    <p class="note" id="wait-msg" role="status" hidden></p>
+  </div>
+</section>
+<p class="promise">حسام ما ينشر شي عنك ولا يطلب كلمات مرور. <a href="/">وش يسوي حسام؟</a></p>
 </main>
+<noscript><p class="promise">الصفحة تحتاج JavaScript عشان تجهّز رابطك.</p></noscript>
 <script src="/try/config.js"></script>
-<script>
-const $=(id)=>document.getElementById(id);
-$('btn').onclick=async()=>{ $('btn').disabled=true; $('err').hidden=true;
- try{ const bases=[].concat(window.HUSSAM_API||''); let d=null, last=null;
-  for(const base of bases){ try{ const r=await fetch(base+'/api/try',{method:'POST',headers:{'content-type':'application/json'},body:'{}'}); d=await r.json(); if(r.ok&&d.link) break; last=d.error; d=null; if(r.status===429) break; }catch(e){ d=null; } }
-  if(!d||!d.link) throw new Error(last||'ما قدرنا نجهّز الرابط. جرّب بعد شوي.');
-  $('link').textContent=d.link; $('get').hidden=true; $('got').hidden=false;
- }catch(e){ $('err').textContent=e.message; $('err').hidden=false; $('btn').disabled=false; } };
-document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{ try{ await navigator.clipboard.writeText($(b.dataset.copy).textContent.trim()); if(b.dataset.copy==='link'){ $('copied').hidden=false; } b.textContent=b.dataset.copy==='en'?'Copied':'انتسخ'; }catch(e){} });
-</script></body></html>
+<script src="/try/try.js"></script>
+</body></html>
