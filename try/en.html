@@ -40,7 +40,7 @@
   <p class="stamp" id="stamp" hidden>Delivered</p>
   <ol class="stops" id="stops"><li class="done">Loaded</li><li>On the road</li><li>Moved in</li></ol>
 
-  <div class="step" data-step="where">
+  <div class="step" data-step="where" hidden>
     <h2 id="where-title" tabindex="-1">Where’s he moving in?</h2>
     <div class="doors">
       <button class="door" type="button" data-app="claude" lang="en">Claude</button>
@@ -50,7 +50,7 @@
     <p class="err" id="err" role="alert" hidden></p>
   </div>
 
-  <div class="step" data-step="address" hidden>
+  <div class="step" data-step="address">
     <h2 id="address-title" tabindex="-1">Where to?</h2>
     <p class="note">Your brand’s site or handle. He’ll take it from there.</p>
     <form class="wait" id="find" novalidate><input id="q" type="text" inputmode="url" autocomplete="url" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200" placeholder="yourbrand.com or @you" aria-label="Your brand’s site or handle"><button class="go" type="submit" id="find-go">Look it up</button></form>
@@ -61,7 +61,8 @@
   <div class="step" data-step="place" hidden>
     <h2 id="place-title" tabindex="-1">This your place?</h2>
     <p class="note" id="place-note"></p>
-    <div class="pair">
+    <p class="sum" id="sum"><b id="sum-name"></b><span id="sum-niche"></span> <button class="text" type="button" id="edit">Edit</button></p>
+    <div class="pair" hidden>
       <label class="field"><span>Name on the gate</span><span class="named"><img id="logo" alt="" hidden referrerpolicy="no-referrer"><input id="name" type="text" maxlength="60" autocomplete="organization" spellcheck="false"></span></label>
       <label class="field" id="niche-field" hidden><span>Its line of work</span><select id="niche"><option value="">Not sure</option></select></label>
     </div>
@@ -69,6 +70,12 @@
     <button class="text more" type="button" id="more">+ Add an account</button>
     <div class="field adder" id="adder" hidden><label for="acct">Add an account</label><input id="acct" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200" placeholder="@handle or its link" dir="ltr">
       <div class="chips" id="chips" role="group" aria-label="On which app?"></div></div>
+    <p class="ask" id="ask-app">Where’s he moving in?</p>
+    <div class="doors" id="doors-here">
+      <button class="door" type="button" data-app="claude" lang="en">Claude</button>
+      <button class="door" type="button" data-app="chatgpt" lang="en">ChatGPT</button>
+      <button class="door" type="button" data-app="other">Another assistant</button>
+    </div>
     <div class="acts"><button class="go" type="button" id="place-ok">That’s the one</button><button class="text" type="button" id="place-no">No, different address</button></div>
   </div>
 

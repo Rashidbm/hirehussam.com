@@ -32,6 +32,7 @@
     road: { title: 'حسام في الطريق.', note: 'كمّل الخطوات في مساعدك، وإحنا نتابع الدينّا من هنا.', tab: 'حسام في الطريق…', says: 'دقايق وأنا عندك.' },
     near: { title: 'قرّب يوصل.', note: 'مساعدك فتح له الباب.' },
     home: { title: 'وصل ونزّل عفشه.', note: 'عطه أول طلب.', tab: 'حسام وصل', says: 'وين أحط الكرسي؟', inv: 'وصل كل شي. حتى الكرسي.' },
+    pasted: 'الصق له الجملة. نسخناها لك.',
     apps: {
       claude: { go: 'أضفه في Claude ↗', steps: [
         ['في النافذة اللي تنفتح، تأكد من الاسم والرابط ثم اضغط ', ui('Continue'), ' و ', ui('Add'), '.'],
@@ -74,6 +75,7 @@
     road: { title: 'He’s on the road.', note: 'Finish the steps in your assistant. We’ll watch the truck from here.', tab: 'Hussam’s on the road…', says: 'Be there in five.' },
     near: { title: 'Almost there.', note: 'Your assistant just let him in.' },
     home: { title: 'He’s in. Boxes and all.', note: 'Give him his first job.', tab: 'Hussam’s in', says: 'Where does the chair go?', inv: 'Everything made it. Even the chair.' },
+    pasted: 'Paste. Your first line is already copied.',
     apps: {
       claude: { go: 'Add to Claude ↗', steps: [
         ['In the window that opens, check the name and link, then press ', ui('Continue'), ' and ', ui('Add'), '.'],
@@ -246,8 +248,9 @@
   const show = (name, focus) => {
     for (const s of steps) s.hidden = s.dataset.step !== name;
     if (focus) $(focus).focus({ preventScroll: true });
-    if (name !== 'where') settle();
+    if (started) settle();
   };
+  let started = false;                 // the first screen opens on the headline; steps come up once the visitor acts
   // On a phone the street stays at the top and the waybill sits under it. Each new step is brought up to meet the
   // street, so the visitor never has to go looking for what just changed.
   const billEl = document.querySelector('.bill'), stageEl = document.querySelector('.stage');
@@ -288,7 +291,9 @@
     add.hidden = at === 'home';
     const how = $('how');
     how.replaceChildren(...app.steps.map((parts) => { const li = el('li'); li.append(...parts.map((p) => Array.isArray(p) ? el('span', 'ui', p[1]) : p)); return li; }));
-    how.hidden = at === 'home';
+    const known0 = !!S.brand.trim() && S.addr === 'done';
+    if (S.app === 'claude' && known0) how.append(el('li', '', T.pasted));
+    how.hidden = at === 'home' || (at === 'slip' && S.app === 'claude');
     $('fine').textContent = app.fine || ''; $('fine').hidden = !app.fine || at === 'home';
     $('say').hidden = at === 'slip';
     $('say-label').textContent = at === 'home' ? T.say.now : T.say.soon;
@@ -302,7 +307,7 @@
     if ($('brand').value !== S.brand) $('brand').value = S.brand;
     const open = $('open-say');
     open.hidden = S.app !== 'claude'; if (!open.hidden) open.href = `https://claude.ai/new?q=${encodeURIComponent(sayText())}`;
-    $('arrived').hidden = S.at === 'home';
+    $('arrived').hidden = S.at !== 'road';
   }
 
   async function post(path, body) {
@@ -342,10 +347,17 @@
       finally { doors.forEach((d) => { d.disabled = false; }); }
     }
     if (S.at === 'loaded') S.at = S.addr ? 'slip' : 'address';
+    // Kept with the link, so his first reply starts from the brand.
+    if (S.addr === 'done' && S.link && !S.sample) post('/api/try/address', { link: S.link, brand: S.brand, site: S.site, accounts: S.accounts, niche: S.niche || undefined }).catch(() => {});
     save(); render();
     if (S.at === 'address') show('address', 'address-title'); else show('slip', 'slip-title');
   }
-  doors.forEach((d) => { d.onclick = () => pick(d.dataset.app); });
+  doors.forEach((d) => { d.onclick = async () => {
+    const here = !!d.closest('[data-step=place]');
+    if (here) keep();
+    await pick(d.dataset.app);
+    if (here && S.brand && S.link) speak('\u2068' + S.brand + '\u2069' + T.addr.know, 4200);
+  }; });
 
   // ---------- where to: the brand's site or account ----------
   // What is typed is read by the Hussam server (a site's home page gives the brand's name and the accounts it links
@@ -399,13 +411,24 @@
     }));
   }
   const asked = el('p', 'asked'); $('chips').before(asked);
+  // What was found is shown as one line; the fields to correct it open only when asked for.
+  function fold(on) {
+    $('sum').hidden = !on; document.querySelector('.pair').hidden = on;
+    if (!on) return;
+    const n = $('niche'); $('sum-name').textContent = $('name').value.trim() || found.brand;
+    $('sum-niche').textContent = n.value ? ' · ' + n.options[n.selectedIndex].textContent : '';
+  }
+  $('edit').onclick = () => { fold(false); $('name').focus(); };
   function asking(on, handle) {
-    document.querySelector('.pair').hidden = on; $('acct').hidden = on; document.querySelector('label[for=acct]').hidden = on;
+    if (on) { $('sum').hidden = true; document.querySelector('.pair').hidden = true; } else fold(true);
+    // the app is only asked for once the account is placed; changing the address later keeps the app already chosen
+    const first = !S.app || S.at === 'loaded';
+    $('ask-app').hidden = $('doors-here').hidden = on || !first; $('place-ok').hidden = on || first; $('acct').hidden = on; document.querySelector('label[for=acct]').hidden = on;
     asked.hidden = !on; asked.replaceChildren(...(on ? [el('bdi', '', '@' + handle)] : []));
   }
   function addAcct(a) {
     if (!a) return false;
-    if (!asked.hidden) { asking(false); $('adder').hidden = true; $('more').hidden = false; }
+    if (!asked.hidden) { $('place-note').textContent = T.addr.knew; asking(false); $('adder').hidden = true; $('more').hidden = false; }
     if (found.accounts.length < 8 && !found.accounts.some((b) => b.platform === a.platform && b.handle.toLowerCase() === a.handle.toLowerCase())) found.accounts.push(a);
     $('acct').value = ''; rows(); return true;
   }
@@ -418,7 +441,7 @@
     pick.value = list.some((n) => n.id === d.niche) ? d.niche : '';
     $('niche-field').hidden = !list.length;
     // The box for one more account stays folded away unless there is something to add.
-    const open = !found.accounts.length;
+    const open = !!d.handle && !found.accounts.length;
     $('adder').hidden = !open; $('more').hidden = open;
     // A handle nobody could place yet: it is shown once, with only the question of which app it is on.
     asking(!!d.handle && !found.accounts.length, d.handle);
@@ -453,13 +476,16 @@
     if (S.at === 'address') S.at = 'slip';
     save(); letter(); render(); show('slip', 'slip-title');
   }
-  $('skip').onclick = () => { if (!S.addr) S.addr = 'skipped'; toSlip(); };
+  $('skip').onclick = () => { if (!S.addr) S.addr = 'skipped'; if (S.at === 'loaded') show('where', 'where-title'); else toSlip(); };
   $('place-no').onclick = () => show('address', 'address-title');
-  $('place-ok').onclick = () => {
+  function keep() {
     const typed = $('acct').value.trim();
     if (/\//.test(typed)) addAcct(acctOf(typed));          // a link typed but not yet added still counts
     S.brand = ($('name').value.trim() || found.brand).slice(0, 60); S.site = found.site; S.accounts = found.accounts.map(({ platform, handle, url }) => ({ platform, handle, url })); S.niche = $('niche').value; S.addr = 'done';
-    toSlip();
+    letter();
+  }
+  $('place-ok').onclick = () => {
+    keep(); toSlip();
     if (S.brand) speak('\u2068' + S.brand + '\u2069' + T.addr.know, 4200);   // the name keeps its own direction inside the line
     // Kept with the link, so his first reply starts from the brand. If that fails, the copied line still carries it.
     if (S.link && !S.sample) post('/api/try/address', { link: S.link, brand: S.brand, site: S.site, accounts: S.accounts, niche: S.niche || undefined }).catch(() => {});
@@ -477,7 +503,10 @@
   $('copy-link').onclick = async () => { if (await copy(S.link, $('copy-link'), T.copied)) depart(); };
   const add = $('add');
   add.addEventListener('click', async (e) => {
-    if (S.app === 'claude') return depart();              // the link opens Claude's own dialog in a new tab
+    if (S.app === 'claude') {                             // the link opens Claude's own dialog in a new tab
+      if (S.brand.trim() && S.addr === 'done') try { navigator.clipboard.writeText(sayText()).catch(() => {}); } catch (e2) { /* he can copy it below */ }
+      return depart();
+    }
     e.preventDefault(); if (await copy(S.link, add, T.copied)) depart();
   });
   add.addEventListener('keydown', (e) => { if (!add.hasAttribute('href') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); add.click(); } });
@@ -557,11 +586,12 @@
   addEventListener('resize', layout);
   layout();
   render();
-  if (S.at === 'loaded') show('where');
+  if (S.at === 'loaded') { show('address'); $('q').addEventListener('focus', settle, { once: true }); }
   else if (S.at === 'address') show('address');
   else {
     show('slip');
     if (S.at === 'home') park(0);
     else if (S.at === 'road') { drive(); watch(); }
   }
+  started = true;
 })();

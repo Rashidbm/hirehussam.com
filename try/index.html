@@ -40,7 +40,7 @@
   <p class="stamp" id="stamp" hidden>تم التسليم</p>
   <ol class="stops" id="stops"><li class="done">حمّلنا</li><li>في الطريق</li><li>وصل</li></ol>
 
-  <div class="step" data-step="where">
+  <div class="step" data-step="where" hidden>
     <h2 id="where-title" tabindex="-1">وين ينزّل عفشه؟</h2>
     <div class="doors">
       <button class="door" type="button" data-app="claude" lang="en">Claude</button>
@@ -50,7 +50,7 @@
     <p class="err" id="err" role="alert" hidden></p>
   </div>
 
-  <div class="step" data-step="address" hidden>
+  <div class="step" data-step="address">
     <h2 id="address-title" tabindex="-1">على وين؟</h2>
     <p class="note">موقع علامتك أو حسابها. والباقي عليه.</p>
     <form class="wait" id="find" novalidate><input id="q" type="text" inputmode="url" autocomplete="url" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200" placeholder="brand.com / @brand" aria-label="موقع علامتك أو حسابها"><button class="go" type="submit" id="find-go">دلّه</button></form>
@@ -61,7 +61,8 @@
   <div class="step" data-step="place" hidden>
     <h2 id="place-title" tabindex="-1">هذا بيتك؟</h2>
     <p class="note" id="place-note"></p>
-    <div class="pair">
+    <p class="sum" id="sum"><b id="sum-name"></b><span id="sum-niche"></span> <button class="text" type="button" id="edit">عدّل</button></p>
+    <div class="pair" hidden>
       <label class="field"><span>الاسم على الباب</span><span class="named"><img id="logo" alt="" hidden referrerpolicy="no-referrer"><input id="name" type="text" maxlength="60" autocomplete="organization" spellcheck="false"></span></label>
       <label class="field" id="niche-field" hidden><span>مجالها</span><select id="niche"><option value="">ما أدري</option></select></label>
     </div>
@@ -69,6 +70,12 @@
     <button class="text more" type="button" id="more">＋ حساب ثاني</button>
     <div class="field adder" id="adder" hidden><label for="acct">أضف حساب</label><input id="acct" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200" placeholder="@اسم الحساب أو رابطه" dir="ltr">
       <div class="chips" id="chips" role="group" aria-label="على أي تطبيق؟"></div></div>
+    <p class="ask" id="ask-app">وين ينزّل عفشه؟</p>
+    <div class="doors" id="doors-here">
+      <button class="door" type="button" data-app="claude" lang="en">Claude</button>
+      <button class="door" type="button" data-app="chatgpt" lang="en">ChatGPT</button>
+      <button class="door" type="button" data-app="other">مساعد ثاني</button>
+    </div>
     <div class="acts"><button class="go" type="button" id="place-ok">إيه، هذا هو</button><button class="text" type="button" id="place-no">لا، عنوان ثاني</button></div>
   </div>
 
