@@ -31,7 +31,7 @@
     slip: { title: 'هذي بوليصته.', note: 'باسمك أنت. لا تعطيها أحد.' },
     road: { title: 'حسام في الطريق.', note: 'كمّل الخطوات في مساعدك، وإحنا نتابع الدينّا من هنا.', tab: 'حسام في الطريق…', says: 'دقايق وأنا عندك.' },
     near: { title: 'قرّب يوصل.', note: 'مساعدك فتح له الباب.' },
-    home: { title: 'وصل ونزّل عفشه.', note: 'عطه أول طلب.', tab: 'حسام وصل', says: 'وين أحط الكرسي؟', inv: 'وصل كل شي. حتى الكرسي.' },
+    home: { title: 'وصل ونزّل عفشه.', note: 'عطه أول طلب.', tab: 'حسام وصل', says: 'وصلت. من وين نبدأ؟', inv: 'وصل كل شي. حتى الكرسي.' },
     pasted: 'الصق له الجملة. نسخناها لك.',
     apps: {
       claude: { go: 'أضفه في Claude ↗', steps: [
@@ -74,7 +74,7 @@
     slip: { title: 'Here’s his waybill.', note: 'It has your name on it. Keep it to yourself.' },
     road: { title: 'He’s on the road.', note: 'Finish the steps in your assistant. We’ll watch the truck from here.', tab: 'Hussam’s on the road…', says: 'Be there in five.' },
     near: { title: 'Almost there.', note: 'Your assistant just let him in.' },
-    home: { title: 'He’s in. Boxes and all.', note: 'Give him his first job.', tab: 'Hussam’s in', says: 'Where does the chair go?', inv: 'Everything made it. Even the chair.' },
+    home: { title: 'He’s in. Boxes and all.', note: 'Give him his first job.', tab: 'Hussam’s in', says: 'I’m in. Where do we start?', inv: 'Everything made it. Even the chair.' },
     pasted: 'Paste. Your first line is already copied.',
     apps: {
       claude: { go: 'Add to Claude ↗', steps: [
